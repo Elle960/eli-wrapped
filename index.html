@@ -61,7 +61,7 @@ input[type=file]{background:#202020;border:1px dashed #555}
 <section class="panel hidden" id="result"><div class="eyebrow">RUNDE BEENDET</div><h2>Das Ergebnis</h2><div class="points" id="final"></div><div id="finalboard"></div><button class="primary" onclick="home()">ZURÜCK ZUM START</button></section>
 <section class="panel hidden" id="duelsetup"><div class="eyebrow">HEAD TO HEAD</div><h2>Wer tritt an?</h2><p class="muted small">2 bis 4 Teams oder Spieler. Ihr tippt pro Erinnerung nacheinander.</p><div id="names"></div><button class="btn" onclick="addName()">+ TEAM HINZUFÜGEN</button><label>MEDIENMODUS</label><select id="dueltype"><option value="all">Fotos & Videos gemischt</option><option value="image">Nur Fotos</option><option value="video">Nur Videos</option></select><button class="primary" onclick="beginDuel()">DUELL LOS!</button><button class="btn" style="width:100%;margin-top:8px" onclick="closeDuel()">ZURÜCK</button></section></main>
 <main id="library" class="hidden"><section class="panel"><div class="eyebrow">DEIN ARCHIV</div><h2>Deine Erinnerungen</h2><div id="list"><div class="empty">Noch keine Medien hinzugefügt.</div></div></section><section class="panel"><div class="eyebrow">HALL OF FAME</div><h2>Bestenliste</h2><div id="scores"><div class="empty">Noch keine Spiele beendet.</div></div></section></main>
-<main id="setup" class="hidden"><section class="panel"><div class="eyebrow">ARCHIV AUFBAUEN</div><h2>Erinnerung hinzufügen</h2><p class="muted small">Wähle möglichst viele Fotos und Videos in einem Durchgang aus. ELI WRAPPED verarbeitet sie automatisch einzeln, optimiert große Fotos und zeigt dir den Fortschritt. Alles bleibt auf diesem iPhone.</p><label>FOTOS & VIDEOS AUSWÄHLEN</label><input id="file" type="file" accept="image/*,video/*" multiple><div class="storagebar"><div id="progressFill"></div></div><div class="row small muted"><span id="progressText">Noch kein Import gestartet</span><span id="libraryCount">0 Erinnerungen</span></div><p class="muted small">Fotos werden für das Spiel platzsparend verkleinert. Videos bleiben unverändert und benötigen mehr Speicher. iOS kann trotzdem eine Speichergrenze setzen – eine Web-App kann diese nicht umgehen. Das Datum basiert auf dem Dateidatum, sofern iOS keine Aufnahmedaten bereitstellt.</p><button class="primary" id="importButton" onclick="save()">AUSGEWÄHLTE MEDIEN IMPORTIEREN</button><div id="status" class="muted small" aria-live="polite"></div></section><section class="panel"><h2>Speicher & Sound</h2><p class="muted small" id="storageInfo">Speicherinformationen werden geladen …</p><label for="musicVolume">Hintergrundmusik-Lautstärke</label><input id="musicVolume" type="range" min="0" max="100" value="24" oninput="setMusicVolume(this.value)"><p class="muted small">Die Musik ist ein eigens erzeugter, ruhiger Ambient-Sound. Auf dem iPhone startet sie erst, wenn du auf „Musik starten“ tippst.</p><label for="soundVolume">Button-Sounds-Lautstärke</label><input id="soundVolume" type="range" min="0" max="100" value="22" oninput="setSoundVolume(this.value)"><div class="row" style="margin-top:10px"><span class="muted small">Klick-Sounds</span><button class="btn" id="soundToggle" onclick="toggleSounds()" aria-pressed="true">SOUNDS AN</button></div><button class="btn" onclick="updateStorageInfo()">SPEICHER AKTUALISIEREN</button></section><section class="panel"><h2>Privat & offline</h2><p class="muted small">Deine Medien und Spielstände bleiben lokal in diesem Browser auf diesem iPhone. Lösche Safari-Websitedaten nicht, wenn du dein Archiv behalten möchtest.</p><button class="btn" style="color:#ffb5bd" onclick="wipe()">ALLE MEDIEN UND SPIELSTÄNDE LÖSCHEN</button></section></main>
+<main id="setup" class="hidden"><section class="panel"><div class="eyebrow">ARCHIV AUFBAUEN</div><h2>Erinnerung hinzufügen</h2><p class="muted small">Wähle möglichst viele Fotos und Videos in einem Durchgang aus. ELI WRAPPED verarbeitet sie automatisch einzeln, optimiert große Fotos und zeigt dir den Fortschritt. Alles bleibt auf diesem iPhone.</p><label>FOTOS & VIDEOS AUSWÄHLEN</label><input id="file" type="file" accept="image/*,video/*" multiple><div class="storagebar"><div id="progressFill"></div></div><div class="row small muted"><span id="progressText">Noch kein Import gestartet</span><span id="libraryCount">0 Erinnerungen</span></div><p class="muted small">Fotos werden für das Spiel platzsparend verkleinert. Videos bleiben unverändert und benötigen mehr Speicher. iOS kann trotzdem eine Speichergrenze setzen – eine Web-App kann diese nicht umgehen. Das Datum basiert auf dem Dateidatum, sofern iOS keine Aufnahmedaten bereitstellt.</p><button class="primary" id="importButton" onclick="save()">AUSGEWÄHLTE MEDIEN IMPORTIEREN</button><div id="status" class="muted small" aria-live="polite"></div></section><section class="panel"><h2>Speicher & Musik</h2><p class="muted small" id="storageInfo">Speicherinformationen werden geladen …</p><label for="musicVolume">Hintergrundmusik-Lautstärke</label><input id="musicVolume" type="range" min="0" max="100" value="24" oninput="setMusicVolume(this.value)"><p class="muted small">Die Musik wechselt zwischen verspielten Quiz- und Party-Beats. Bei Volltreffern, Antworten und Rundenwechseln gibt es passende Sounds. Sie startet erst nach deinem Tipp auf „Musik starten“.</p><button class="btn" onclick="updateStorageInfo()">SPEICHER AKTUALISIEREN</button></section><section class="panel"><h2>Privat & offline</h2><p class="muted small">Deine Medien und Spielstände bleiben lokal in diesem Browser auf diesem iPhone. Lösche Safari-Websitedaten nicht, wenn du dein Archiv behalten möchtest.</p><button class="btn" style="color:#ffb5bd" onclick="wipe()">ALLE MEDIEN UND SPIELSTÄNDE LÖSCHEN</button></section></main>
 <footer class="foot">ELI WRAPPED · MADE OF MEMORIES</footer></div>
 <script>
 const DB='evw_local_v1',M='media',S='scores';let db,items=[],mode='image',kind='solo',deck=[],round=0,score=0,teams=[],teamScores=[],turn=0,current=null,used={},answered=false;
@@ -86,7 +86,7 @@ async function optimizePhoto(file){
 async function save(){
  const picker=document.getElementById('file'),files=[...picker.files],st=document.getElementById('status'),btn=document.getElementById('importButton');
  if(!files.length){st.textContent='Bitte zuerst Fotos oder Videos auswählen.';return}
- btn.disabled=true;let saved=0,failed=0,optimized=0,duplicates=0;const total=files.length;st.textContent='Import wird vorbereitet …';
+ btn.disabled=true;let saved=0,failed=0,optimized=0,duplicates=0;const total=files.length;st.textContent=`Import wird vorbereitet: ${total} Dateien …`;
  try{if(navigator.storage?.persist) await navigator.storage.persist()}catch(e){}
  let existing=[];try{existing=await all(M)}catch(e){}
  const signatures=new Set(existing.map(x=>x.signature).filter(Boolean));
@@ -99,13 +99,13 @@ async function save(){
    const result=await optimizePhoto(f);if(result.optimized)optimized++;
    await add(M,{name:f.name,title:'',date:d,type:f.type.startsWith('video/')?'video':'image',blob:result.blob,signature,originalSize:f.size,optimized:result.optimized});
    signatures.add(signature);saved++;
-  }catch(e){failed++;updateProgress(i,total);break}
+  }catch(e){failed++}
   updateProgress(i+1,total);
-  st.textContent=`Import läuft: ${saved} gespeichert · ${optimized} Fotos optimiert · ${duplicates} Duplikate übersprungen`;
-  if(i%4===0) await new Promise(resolve=>setTimeout(resolve,0));
+  st.textContent=`Import läuft: ${i+1}/${total} geprüft · ${saved} gespeichert · ${optimized} Fotos optimiert · ${duplicates} Duplikate`;
+  if(i%3===0) await new Promise(resolve=>setTimeout(resolve,0));
  }
  picker.value='';btn.disabled=false;await refresh();await updateStorageInfo();
- st.textContent=failed?`${saved} Medien importiert. iOS hat den Speicherzugriff gestoppt. Es wurden ${duplicates} Duplikate übersprungen. Versuche danach mit den übrigen Dateien weiterzumachen.`:`Fertig: ${saved} neu importiert, ${optimized} Fotos platzsparend optimiert, ${duplicates} Duplikate übersprungen.`;
+ st.textContent=`Import beendet: ${saved} neu gespeichert · ${optimized} Fotos optimiert · ${duplicates} Duplikate übersprungen · ${failed} fehlgeschlagen. ${failed?'Bitte nur die fehlgeschlagenen Dateien in einem kleineren Schwung erneut auswählen.':'Dein Archiv ist aktuell.'}`;
 }
 function updateProgress(done,total){const pct=total?Math.round(done/total*100):0;const fill=document.getElementById('progressFill');if(fill)fill.style.width=pct+'%';const label=document.getElementById('progressText');if(label)label.textContent=`${done} / ${total} Dateien · ${pct}%`}
 async function updateStorageInfo(){
@@ -114,12 +114,12 @@ async function updateStorageInfo(){
 }
 
 function start(t,k){refresh().then(()=>{let a=items.filter(x=>t==='all'||x.type===t);if(a.length<5){alert('Für ein Spiel brauchst du mindestens 5 passende Erinnerungen. Aktuell vorhanden: '+a.length+'. Bitte importiere noch '+(5-a.length)+'.');return}mode=t;kind=k;for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}deck=a.slice(0,5);round=score=turn=0;teamScores=teams.map(()=>0);document.getElementById('home').classList.add('hidden');document.getElementById('duelsetup').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('game').classList.remove('hidden');show()})}
-function show(){current=deck[round];answered=false;used={};roundlabel.textContent=(current.type==='image'?'FOTO':'VIDEO')+' · RUNDE '+(round+1)+'/5';scoreEl.textContent=kind==='solo'?score:teamScores.reduce((a,b)=>a+b,0);turnlabel.textContent=kind==='duel'?'Jetzt tippt: '+teams[turn]:'';feedback.classList.add('hidden');nextBtn.classList.add('hidden');submit.classList.remove('hidden');day.value=month.value=year.value='';hint.textContent='';[jy,jr,jf].forEach(x=>x.disabled=false);media.innerHTML='';let v=node(current.type==='video'?'video':'img','media');v.src=URL.createObjectURL(current.blob);if(current.type==='video'){v.controls=true;v.playsInline=true}media.append(v);board.classList.toggle('hidden',kind!=='duel');drawBoard()}
+function show(){current=deck[round];answered=false;used={};roundlabel.textContent=(current.type==='image'?'FOTO':'VIDEO')+' · RUNDE '+(round+1)+'/5';scoreEl.textContent=kind==='solo'?score:teamScores.reduce((a,b)=>a+b,0);turnlabel.textContent=kind==='duel'?'Jetzt tippt: '+teams[turn]:'';feedback.classList.add('hidden');nextBtn.classList.add('hidden');submit.classList.remove('hidden');day.value=month.value=year.value='';hint.textContent='';[jy,jr,jf].forEach(x=>x.disabled=false);media.innerHTML='';let v=node(current.type==='video'?'video':'img','media');v.src=URL.createObjectURL(current.blob);if(current.type==='video'){v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('webkit-playsinline','')}media.append(v);board.classList.toggle('hidden',kind!=='duel');drawBoard()}
 const scoreEl=document.getElementById('score'),roundlabel=document.getElementById('roundlabel'),turnlabel=document.getElementById('turn'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('next'),submit=document.getElementById('submit'),media=document.getElementById('media'),board=document.getElementById('board'),hint=document.getElementById('hint'),day=document.getElementById('day'),month=document.getElementById('month'),year=document.getElementById('year');
 function drawBoard(){board.innerHTML='';teams.forEach((t,i)=>{let e=node('div','team'+(i===turn?' active':''),t),s=node('small','',teamScores[i]+' Punkte');e.append(s);board.append(e)})}
 function joker(t){if(answered||used[t])return;used[t]=true;let d=new Date(current.date+'T12:00:00'),y=d.getFullYear();if(t==='year'){hint.textContent='Jahres-Joker: Das richtige Jahr ist '+y+'.';year.value=y;jy.disabled=true}if(t==='range'){let dec=Math.floor(y/10)*10;hint.textContent='Zeitfenster-Joker: Das Ereignis war zwischen '+dec+' und '+(dec+9)+'.';jr.disabled=true}if(t==='fifty'){let opts=[y,y-2,y+3,y-5].sort(()=>Math.random()-.5).slice(0,2);if(!opts.includes(y))opts[Math.floor(Math.random()*2)]=y;hint.textContent='50:50-Joker: Eine dieser beiden Jahreszahlen stimmt: '+opts.sort((a,b)=>a-b).join(' oder ')+'.';jf.disabled=true}}
-function check(){if(answered)return;let d=+day.value,m=+month.value,y=+year.value;if(!d||!m||!y){alert('Bitte Tag, Monat und Jahr eingeben.');return}let actual=new Date(current.date+'T12:00:00'),guess=new Date(y,m-1,d,12);if(guess.getFullYear()!==y||guess.getMonth()!==m-1||guess.getDate()!==d){alert('Bitte ein gültiges Datum eingeben.');return}let diff=Math.abs(Math.round((actual-guess)/86400000)),pts=diff===0?1000:Math.max(0,Math.round(1000*Math.exp(-diff/45)))-Object.values(used).filter(Boolean).length*100;pts=Math.max(0,pts);if(kind==='solo')score+=pts;else{teamScores[turn]+=pts;turn=(turn+1)%teams.length}answered=true;scoreEl.textContent=kind==='solo'?score:teamScores.reduce((a,b)=>a+b,0);drawBoard();feedback.classList.remove('hidden');feedback.innerHTML='';feedback.append(node('div','eyebrow','DATUM AUFGELÖST'),node('div','points','+'+pts+' PUNKTE'),node('h2','',current.date.split('-').reverse().join('.')),node('p','muted small',diff===0?'Volltreffer!':diff+' Tage daneben.'));submit.classList.add('hidden');nextBtn.classList.remove('hidden');nextBtn.textContent=round===deck.length-1?'ERGEBNIS ANSEHEN':'WEITER →'}
-function next(){if(++round>=deck.length)finish();else show()}
+function check(){if(answered)return;let d=+day.value,m=+month.value,y=+year.value;if(!d||!m||!y){alert('Bitte Tag, Monat und Jahr eingeben.');return}let actual=new Date(current.date+'T12:00:00'),guess=new Date(y,m-1,d,12);if(guess.getFullYear()!==y||guess.getMonth()!==m-1||guess.getDate()!==d){alert('Bitte ein gültiges Datum eingeben.');return}let diff=Math.abs(Math.round((actual-guess)/86400000)),pts=diff===0?1000:Math.max(0,Math.round(1000*Math.exp(-diff/45)))-Object.values(used).filter(Boolean).length*100;pts=Math.max(0,pts);if(kind==='solo')score+=pts;else{teamScores[turn]+=pts;turn=(turn+1)%teams.length}answered=true;playSfx(diff===0?'perfect':pts>=500?'correct':'miss');scoreEl.textContent=kind==='solo'?score:teamScores.reduce((a,b)=>a+b,0);drawBoard();feedback.classList.remove('hidden');feedback.innerHTML='';feedback.append(node('div','eyebrow','DATUM AUFGELÖST'),node('div','points','+'+pts+' PUNKTE'),node('h2','',current.date.split('-').reverse().join('.')),node('p','muted small',diff===0?'Volltreffer!':diff+' Tage daneben.'));submit.classList.add('hidden');nextBtn.classList.remove('hidden');nextBtn.textContent=round===deck.length-1?'ERGEBNIS ANSEHEN':'WEITER →'}
+function next(){playSfx('next');if(++round>=deck.length)finish();else show()}
 async function finish(){game.classList.add('hidden');result.classList.remove('hidden');finalboard.innerHTML='';if(kind==='solo'){final.textContent=score.toLocaleString('de-DE')+' PTS';let n=prompt('Name für die Bestenliste?','Elias')||'Spieler';await add(S,{name:n,points:score,mode:mode==='image'?'Foto':mode==='video'?'Video':'Gemischt',when:Date.now()})}else{let a=teams.map((n,i)=>({name:n,points:teamScores[i]})).sort((a,b)=>b.points-a.points);final.textContent=a[0].name+' GEWINNT';a.forEach((v,i)=>{finalboard.append(node('p','',`${i+1}. ${v.name} – ${v.points} Punkte`));add(S,{name:v.name,points:v.points,mode:'Duell',when:Date.now()})})}await refresh()}
 function home(){result.classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
 function openDuel(){document.getElementById('home').classList.add('hidden');duelsetup.classList.remove('hidden');names.innerHTML='';addName('Team 1');addName('Team 2')}
@@ -127,20 +127,61 @@ function addName(v=''){if(names.children.length>=4)return;let l=node('label','',
 function beginDuel(){teams=[...document.querySelectorAll('.teamname')].map((x,i)=>x.value.trim()||'Team '+(i+1));if(teams.length<2)return;start(dueltype.value,'duel')}
 function closeDuel(){duelsetup.classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
 async function wipe(){if(confirm('Alle importierten Medien und Spielstände löschen?')){for(let x of await all(M))await del(M,x.id);for(let x of await all(S))await del(S,x.id);await refresh();document.getElementById('status').textContent='Alle Daten gelöscht.'}}
-// Sanfter Ambient-Teppich ohne Beat oder Quiz-Melodie.
-let musicCtx=null,musicOn=false,musicGain=null,musicOscillators=[],musicVolume=.24;
-let soundOn=true,soundVolume=.22;
-const ambientChords=[[130.81,196,261.63,329.63],[110,164.81,220,261.63],[146.83,220,293.66,349.23],[98,146.83,196,246.94]];
-let chordIndex=0,chordTimer=null;
-function getAudioContext(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Audio nicht verfügbar');musicCtx=musicCtx||new AC();return musicCtx}
-function setMusicVolume(v){musicVolume=Math.max(0,Math.min(1,Number(v)/100));if(musicGain&&musicCtx)musicGain.gain.setTargetAtTime(musicOn?musicVolume*.075:0,musicCtx.currentTime,.35)}
-function setSoundVolume(v){soundVolume=Math.max(0,Math.min(1,Number(v)/100))}
-function setAmbientChord(){if(!musicCtx||!musicOscillators.length)return;const notes=ambientChords[chordIndex++%ambientChords.length],now=musicCtx.currentTime;musicOscillators.forEach((o,i)=>o.frequency.setTargetAtTime(notes[i],now,5.5))}
-function startAmbient(){const ctx=getAudioContext(),now=ctx.currentTime;musicGain=ctx.createGain();musicGain.gain.value=0;musicGain.connect(ctx.destination);const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=720;filter.Q.value=.35;filter.connect(musicGain);[.20,.12,.075,.045].forEach((level,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=ambientChords[0][i];gain.gain.value=level;osc.connect(gain);gain.connect(filter);osc.start();musicOscillators.push(osc)});musicGain.gain.setTargetAtTime(musicVolume*.075,now,3.5);chordIndex=1;chordTimer=setInterval(setAmbientChord,26000)}
-async function toggleMusic(){const b=document.getElementById('musicToggle');try{const ctx=getAudioContext();await ctx.resume();if(musicOn){musicOn=false;if(chordTimer)clearInterval(chordTimer);if(musicGain)musicGain.gain.setTargetAtTime(0,ctx.currentTime,1.8);musicOscillators.forEach(o=>{try{o.stop(ctx.currentTime+7)}catch(e){}});musicOscillators=[];musicGain=null;b.textContent='♫ Musik starten';b.setAttribute('aria-pressed','false');return}musicOn=true;startAmbient();b.textContent='♫ Musik pausieren';b.setAttribute('aria-pressed','true')}catch(e){b.textContent='Musik nicht verfügbar';setTimeout(()=>b.textContent='♫ Musik starten',2200)}}
-function toggleSounds(){soundOn=!soundOn;const b=document.getElementById('soundToggle');if(b){b.textContent=soundOn?'SOUNDS AN':'SOUNDS AUS';b.setAttribute('aria-pressed',String(soundOn))}}
-function playUiSound(){if(!soundOn||soundVolume<=0)return;try{const ctx=getAudioContext();if(ctx.state==='suspended')ctx.resume();const osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;osc.type='sine';osc.frequency.setValueAtTime(620,now);osc.frequency.exponentialRampToValueAtTime(470,now+.055);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045*soundVolume,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.075);osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.085)}catch(e){}}
-document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled||button.id==='musicToggle'||button.id==='soundToggle')return;playUiSound()},true);
+// ELI WRAPPED Sound-System: eigens erzeugte Quiz-/Party-Beats plus kurze Spiel-SFX.
+// Audio startet ausschließlich nach einem bewussten Tipp auf "Musik starten".
+let musicCtx=null,musicOn=false,musicTimer=null,musicVolume=.24,masterGain=null;
+let beatStep=0,barCount=0,trackIndex=0,noiseBuffer=null;
+const tracks=[
+ {name:'Funky Bounce',bpm:116,scale:[0,3,5,7,10],root:110,wave:'triangle'},
+ {name:'Arcade Pop',bpm:124,scale:[0,2,4,7,9],root:130.81,wave:'square'},
+ {name:'Quiz Groove',bpm:108,scale:[0,2,5,7,9],root:98,wave:'sawtooth'},
+ {name:'Sunny Beat',bpm:120,scale:[0,4,5,7,11],root:123.47,wave:'triangle'}
+];
+function audioReady(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Audio nicht verfügbar');
+ if(!musicCtx){musicCtx=new AC();masterGain=musicCtx.createGain();masterGain.gain.value=0;masterGain.connect(musicCtx.destination);noiseBuffer=musicCtx.createBuffer(1,musicCtx.sampleRate,musicCtx.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;}
+ return musicCtx.resume();
+}
+function tone(freq,duration,opts={}){
+ if(!musicCtx||!masterGain)return;const now=musicCtx.currentTime,o=musicCtx.createOscillator(),g=musicCtx.createGain();
+ o.type=opts.wave||'sine';o.frequency.setValueAtTime(freq,now);if(opts.slide)o.frequency.exponentialRampToValueAtTime(Math.max(25,freq*opts.slide),now+duration);
+ g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(opts.gain||.12,now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ o.connect(g);g.connect(masterGain);o.start(now);o.stop(now+duration+.02);
+}
+function noise(duration,gain,filterFreq,type='highpass'){
+ if(!musicCtx||!noiseBuffer)return;const now=musicCtx.currentTime,src=musicCtx.createBufferSource(),f=musicCtx.createBiquadFilter(),g=musicCtx.createGain();
+ src.buffer=noiseBuffer;f.type=type;f.frequency.value=filterFreq;g.gain.setValueAtTime(gain,now);g.gain.exponentialRampToValueAtTime(.0001,now+duration);src.connect(f);f.connect(g);g.connect(masterGain);src.start(now);src.stop(now+duration);
+}
+function kick(){tone(105,.16,{wave:'sine',slide:.28,gain:.34})}
+function snare(){noise(.13,.12,1800,'bandpass');tone(185,.09,{wave:'triangle',slide:.55,gain:.055})}
+function hat(){noise(.035,.035,7000,'highpass')}
+function playMusicStep(){
+ if(!musicOn||!musicCtx)return;const t=tracks[trackIndex],step=beatStep%16,bar=Math.floor(beatStep/16),sixteenth=60/t.bpm/4;
+ // Kick, clap/snare and hi-hat pattern with small variations.
+ if(step===0||step===8||(trackIndex===1&&step===10))kick();
+ if(step===4||step===12)snare();
+ if(step%2===0)hat();
+ if(step===2||step===6||step===10||step===14)noise(.025,.018,9500,'highpass');
+ // Bouncy bass line and bright little synth stabs.
+ if([0,3,6,8,11,14].includes(step)){const n=t.root*(step===8?1.5:1);tone(n,.17,{wave:'sawtooth',slide:.96,gain:.085})}
+ if([2,7,10,15].includes(step)){const deg=t.scale[(Math.floor(Math.random()*t.scale.length))];const hz=t.root*2*Math.pow(2,deg/12);tone(hz,.11,{wave:t.wave,gain:.035})}
+ if(step===0&&bar%2===1){const chord=[0,4,7].map(x=>t.root*4*Math.pow(2,x/12));chord.forEach((hz,i)=>tone(hz,.22,{wave:'triangle',gain:.025}))}
+ beatStep++;if(beatStep%64===0){trackIndex=(trackIndex+1)%tracks.length;barCount++;}
+}
+function startBeat(){clearInterval(musicTimer);beatStep=0;const t=tracks[trackIndex];musicTimer=setInterval(playMusicStep,60000/t.bpm/4);}
+function playSfx(kind){
+ if(!musicOn||!musicCtx)return;
+ if(kind==='perfect'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>tone(f,.22,{wave:'triangle',gain:.13}),i*75));}
+ else if(kind==='correct'){tone(659.25,.13,{wave:'triangle',gain:.10});setTimeout(()=>tone(783.99,.18,{wave:'triangle',gain:.10}),90)}
+ else if(kind==='miss'){tone(220,.16,{wave:'square',slide:.72,gain:.055});setTimeout(()=>tone(165,.22,{wave:'triangle',gain:.045}),100)}
+ else if(kind==='next'){tone(440,.07,{wave:'sine',gain:.045});setTimeout(()=>tone(587.33,.09,{wave:'sine',gain:.045}),75)}
+}
+async function toggleMusic(){const b=document.getElementById('musicToggle');
+ if(musicOn){musicOn=false;clearInterval(musicTimer);if(masterGain)masterGain.gain.setTargetAtTime(0,musicCtx.currentTime,.18);b.textContent='♫ Musik starten';b.setAttribute('aria-pressed','false');return}
+ try{await audioReady();musicOn=true;masterGain.gain.setTargetAtTime(musicVolume,musicCtx.currentTime,.35);startBeat();b.textContent='♫ Musik pausieren';b.setAttribute('aria-pressed','true')}
+ catch(e){b.textContent='Musik nicht verfügbar';setTimeout(()=>b.textContent='♫ Musik starten',2200)}
+}
+function setMusicVolume(v){musicVolume=Math.max(0,Math.min(.6,Number(v)/100*.6));if(musicOn&&masterGain)masterGain.gain.setTargetAtTime(musicVolume,musicCtx.currentTime,.12)}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 init().then(async x=>{db=x;await refresh();await updateStorageInfo();document.getElementById('libraryCount').textContent=items.length+' Erinnerungen'}).catch(()=>document.getElementById('status').textContent='Lokaler Speicher nicht verfügbar. Bitte aktuellen Safari oder Chrome nutzen.');
 </script></body></html>

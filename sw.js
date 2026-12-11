@@ -1,4 +1,4 @@
-const CACHE = 'eli-wrapped-shell-v3';
+const CACHE = 'eli-wrapped-shell-v4';
 
 const ASSETS = [
   './',

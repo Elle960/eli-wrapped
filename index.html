@@ -61,10 +61,10 @@ input[type=file]{background:#202020;border:1px dashed #555}
 <section class="panel hidden" id="result"><div class="eyebrow">RUNDE BEENDET</div><h2>Das Ergebnis</h2><div class="points" id="final"></div><div id="finalboard"></div><button class="primary" onclick="home()">ZURÜCK ZUM START</button></section>
 <section class="panel hidden" id="duelsetup"><div class="eyebrow">HEAD TO HEAD</div><h2>Wer tritt an?</h2><p class="muted small">2 bis 4 Teams oder Spieler. Ihr tippt pro Erinnerung nacheinander.</p><div id="names"></div><button class="btn" onclick="addName()">+ TEAM HINZUFÜGEN</button><label>MEDIENMODUS</label><select id="dueltype"><option value="all">Fotos & Videos gemischt</option><option value="image">Nur Fotos</option><option value="video">Nur Videos</option></select><button class="primary" onclick="beginDuel()">DUELL LOS!</button><button class="btn" style="width:100%;margin-top:8px" onclick="closeDuel()">ZURÜCK</button></section></main>
 <main id="library" class="hidden"><section class="panel"><div class="eyebrow">DEIN ARCHIV</div><h2>Deine Erinnerungen</h2><div id="list"><div class="empty">Noch keine Medien hinzugefügt.</div></div></section><section class="panel"><div class="eyebrow">HALL OF FAME</div><h2>Bestenliste</h2><div id="scores"><div class="empty">Noch keine Spiele beendet.</div></div></section></main>
-<main id="setup" class="hidden"><section class="panel"><div class="eyebrow">ARCHIV AUFBAUEN</div><h2>Erinnerung hinzufügen</h2><p class="muted small">Wähle möglichst viele Fotos und Videos in einem Durchgang aus. ELI WRAPPED verarbeitet sie automatisch einzeln, optimiert große Fotos und zeigt dir den Fortschritt. Alles bleibt auf diesem iPhone.</p><label>FOTOS & VIDEOS AUSWÄHLEN</label><input id="file" type="file" accept="image/*,video/*" multiple><div class="storagebar"><div id="progressFill"></div></div><div class="row small muted"><span id="progressText">Noch kein Import gestartet</span><span id="libraryCount">0 Erinnerungen</span></div><p class="muted small">Fotos werden für das Spiel platzsparend verkleinert. Videos bleiben unverändert und benötigen mehr Speicher. iOS kann trotzdem eine Speichergrenze setzen – eine Web-App kann diese nicht umgehen. Das Datum basiert auf dem Dateidatum, sofern iOS keine Aufnahmedaten bereitstellt.</p><button class="primary" id="importButton" onclick="save()">AUSGEWÄHLTE MEDIEN IMPORTIEREN</button><div id="status" class="muted small" aria-live="polite"></div></section><section class="panel"><h2>Speicher & Sound</h2><p class="muted small" id="storageInfo">Speicherinformationen werden geladen …</p><label for="musicVolume">Hintergrundmusik-Lautstärke</label><input id="musicVolume" type="range" min="0" max="100" value="24" oninput="setMusicVolume(this.value)"><p class="muted small">Vier wechselnde Quiz- und Party-Beats mit Bass, Drums und verspielten Melodien. Musik und Spiel-Sounds starten nach deinem Tipp auf „Musik starten“.</p><label for="soundVolume">Button-Sounds-Lautstärke</label><input id="soundVolume" type="range" min="0" max="100" value="22" oninput="setSoundVolume(this.value)"><div class="row" style="margin-top:10px"><span class="muted small">Klick-Sounds</span><button class="btn" id="soundToggle" onclick="toggleSounds()" aria-pressed="true">SOUNDS AN</button></div><button class="btn" onclick="updateStorageInfo()">SPEICHER AKTUALISIEREN</button></section><section class="panel"><h2>Privat & offline</h2><p class="muted small">Deine Medien und Spielstände bleiben lokal in diesem Browser auf diesem iPhone. Lösche Safari-Websitedaten nicht, wenn du dein Archiv behalten möchtest.</p><button class="btn" style="color:#ffb5bd" onclick="wipe()">ALLE MEDIEN UND SPIELSTÄNDE LÖSCHEN</button></section></main>
+<main id="setup" class="hidden"><section class="panel"><div class="eyebrow">ARCHIV AUFBAUEN</div><h2>Erinnerung hinzufügen</h2><p class="muted small">Fotos und Videos getrennt auswählen. Du kannst beliebig oft weitere Dateien hinzufügen – deine Auswahl bleibt in der Warteschlange, bis du den Import startest.</p><label for="photoFiles">FOTOS AUSWÄHLEN</label><input id="photoFiles" type="file" accept="image/*" multiple><label for="videoFiles">VIDEOS AUSWÄHLEN</label><input id="videoFiles" type="file" accept="video/*" multiple><div class="notice">Tipp: Wähle lieber kleinere Gruppen, wenn iOS bei großen Auswahlen Probleme macht. Nach jeder Auswahl kannst du erneut Dateien hinzufügen.</div><div class="row" style="margin-top:16px"><b>Import-Warteschlange</b><span id="queueCount" class="muted small">0 Dateien</span></div><div id="queueList"><div class="empty">Noch keine Dateien ausgewählt.</div></div><div class="storagebar"><div id="progressFill"></div></div><div class="row small muted"><span id="progressText">Noch kein Import gestartet</span><span id="libraryCount">0 Erinnerungen</span></div><p class="muted small">Fotos werden platzsparend optimiert, Videos bleiben unverändert. Das Datum basiert auf dem Dateidatum. Eine Web-App kann iOS-Speichergrenzen oder die Bedienung des Apple-Fotoauswahldialogs nicht steuern.</p><button class="primary" id="importButton" onclick="save()" disabled>IMPORT STARTEN</button><button class="btn" id="clearQueueButton" style="width:100%;margin-top:8px" onclick="clearQueue()"></button><div id="status" class="muted small" aria-live="polite"></div></section><section class="panel"><h2>Speicher & Sound</h2><p class="muted small" id="storageInfo">Speicherinformationen werden geladen …</p><label for="musicVolume">Hintergrundmusik-Lautstärke</label><input id="musicVolume" type="range" min="0" max="100" value="24" oninput="setMusicVolume(this.value)"><p class="muted small">Vier wechselnde Quiz- und Party-Beats mit Bass, Drums und verspielten Melodien. Musik und Spiel-Sounds starten nach deinem Tipp auf „Musik starten“.</p><label for="soundVolume">Button-Sounds-Lautstärke</label><input id="soundVolume" type="range" min="0" max="100" value="22" oninput="setSoundVolume(this.value)"><div class="row" style="margin-top:10px"><span class="muted small">Klick-Sounds</span><button class="btn" id="soundToggle" onclick="toggleSounds()" aria-pressed="true">SOUNDS AN</button></div><button class="btn" onclick="updateStorageInfo()">SPEICHER AKTUALISIEREN</button></section><section class="panel"><h2>Privat & offline</h2><p class="muted small">Deine Medien und Spielstände bleiben lokal in diesem Browser auf diesem iPhone. Lösche Safari-Websitedaten nicht, wenn du dein Archiv behalten möchtest.</p><button class="btn" style="color:#ffb5bd" onclick="wipe()">ALLE MEDIEN UND SPIELSTÄNDE LÖSCHEN</button></section></main>
 <footer class="foot">ELI WRAPPED · MADE OF MEMORIES</footer></div>
 <script>
-const DB='evw_local_v1',M='media',S='scores';let db,items=[],mode='image',kind='solo',deck=[],round=0,score=0,teams=[],teamScores=[],turn=0,current=null,used={},answered=false,soundOn=true,soundVolume=.22;
+const DB='evw_local_v1',M='media',S='scores';let queuedFiles=[],db,items=[],mode='image',kind='solo',deck=[],round=0,score=0,teams=[],teamScores=[],turn=0,current=null,used={},answered=false,soundOn=true,soundVolume=.22;
 const req=p=>new Promise((a,b)=>{p.onsuccess=()=>a(p.result);p.onerror=()=>b(p.error)});
 function init(){return new Promise((a,b)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(M,{keyPath:'id',autoIncrement:true});r.result.createObjectStore(S,{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)})}
 const all=s=>req(db.transaction(s).objectStore(s).getAll()),add=(s,v)=>req(db.transaction(s,'readwrite').objectStore(s).add(v)),del=(s,id)=>req(db.transaction(s,'readwrite').objectStore(s).delete(id));
@@ -83,31 +83,54 @@ async function optimizePhoto(file){
   return blob?{blob,optimized:true}:{blob:file,optimized:false};
  }catch(e){return {blob:file,optimized:false}}
 }
-async function save(){
- const picker=document.getElementById('file'),files=[...picker.files],st=document.getElementById('status'),btn=document.getElementById('importButton');
- if(!files.length){st.textContent='Bitte zuerst Fotos oder Videos auswählen.';return}
- btn.disabled=true;let saved=0,failed=0,optimized=0,duplicates=0;const total=files.length;st.textContent='Import wird vorbereitet …';
- try{if(navigator.storage?.persist) await navigator.storage.persist()}catch(e){}
- let existing=[];try{existing=await all(M)}catch(e){}
- const signatures=new Set(existing.map(x=>x.signature).filter(Boolean));
- for(let i=0;i<total;i++){
-  const f=files[i],signature=[f.name,f.size,f.lastModified].join('|');
-  if(signatures.has(signature)){duplicates++;updateProgress(i+1,total);continue}
-  const stamp=new Date(f.lastModified||Date.now());
-  const d=[stamp.getFullYear(),String(stamp.getMonth()+1).padStart(2,'0'),String(stamp.getDate()).padStart(2,'0')].join('-');
-  try{
-   const result=await optimizePhoto(f);if(result.optimized)optimized++;
-   await add(M,{name:f.name,title:'',date:d,type:f.type.startsWith('video/')?'video':'image',blob:result.blob,signature,originalSize:f.size,optimized:result.optimized});
-   signatures.add(signature);saved++;
-  }catch(e){failed++;updateProgress(i+1,total);st.textContent=`Datei ${i+1}/${total} konnte nicht gespeichert werden. Import der übrigen Dateien läuft weiter.`;continue}
-  updateProgress(i+1,total);
-  st.textContent=`Import läuft: ${saved} gespeichert · ${optimized} Fotos optimiert · ${duplicates} Duplikate übersprungen`;
-  if(i%4===0) await new Promise(resolve=>setTimeout(resolve,0));
- }
- picker.value='';btn.disabled=false;await refresh();await updateStorageInfo();
- st.textContent=failed?`${saved} Medien importiert. iOS hat den Speicherzugriff gestoppt. Es wurden ${duplicates} Duplikate übersprungen. Versuche danach mit den übrigen Dateien weiterzumachen.`:`Fertig: ${saved} neu importiert, ${optimized} Fotos platzsparend optimiert, ${duplicates} Duplikate übersprungen.`;
+function fileSignature(f){return [f.name,f.size,f.lastModified,f.type].join('|')}
+function formatBytes(n){return n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB'}
+function addToQueue(input){
+ const picked=[...(input.files||[])];input.value='';
+ if(!picked.length)return;
+ let added=0,duplicates=0;
+ const known=new Set(queuedFiles.map(x=>fileSignature(x)));
+ for(const f of picked){const sig=fileSignature(f);if(known.has(sig)){duplicates++;continue}known.add(sig);queuedFiles.push(f);added++}
+ renderQueue();
+ const st=document.getElementById('status');st.textContent=added+' Datei(en) zur Warteschlange hinzugefügt.'+(duplicates?' '+duplicates+' Duplikat(e) in der Auswahl übersprungen.':'');
 }
-function updateProgress(done,total){const pct=total?Math.round(done/total*100):0;const fill=document.getElementById('progressFill');if(fill)fill.style.width=pct+'%';const label=document.getElementById('progressText');if(label)label.textContent=`${done} / ${total} Dateien · ${pct}%`}
+function renderQueue(){
+ const list=document.getElementById('queueList'),count=document.getElementById('queueCount'),btn=document.getElementById('importButton'),clear=document.getElementById('clearQueueButton');
+ list.innerHTML='';count.textContent=queuedFiles.length+' Dateien · '+formatBytes(queuedFiles.reduce((n,f)=>n+f.size,0));
+ btn.disabled=!queuedFiles.length;clear.disabled=!queuedFiles.length;
+ if(!queuedFiles.length){list.append(node('div','empty','Noch keine Dateien ausgewählt.'));return}
+ queuedFiles.forEach((f,i)=>{const row=node('div','item'),info=node('div','info'),name=node('b','',f.name),meta=node('small','',(f.type.startsWith('video/')?'VIDEO':'FOTO')+' · '+formatBytes(f.size)),remove=node('button','btn','ENTFERNEN');info.append(name,meta);remove.onclick=()=>{queuedFiles.splice(i,1);renderQueue()};row.append(info,remove);list.append(row)})
+}
+function clearQueue(){queuedFiles=[];renderQueue();document.getElementById('status').textContent='Warteschlange geleert.'}
+document.getElementById('photoFiles').addEventListener('change',function(){addToQueue(this)});
+document.getElementById('videoFiles').addEventListener('change',function(){addToQueue(this)});
+async function save(){
+ const st=document.getElementById('status'),btn=document.getElementById('importButton');
+ if(!queuedFiles.length){st.textContent='Bitte zuerst Fotos oder Videos auswählen.';return}
+ btn.disabled=true;document.getElementById('clearQueueButton').disabled=true;
+ const batch=[...queuedFiles],failedFiles=[];let saved=0,failed=0,optimized=0,duplicates=0;
+ const total=batch.length;st.textContent='Import wird vorbereitet …';
+ try{
+  try{if(navigator.storage?.persist)await navigator.storage.persist()}catch(e){}
+  const existing=await all(M),signatures=new Set(existing.map(x=>x.signature).filter(Boolean));
+  for(let i=0;i<total;i++){
+   const f=batch[i],signature=fileSignature(f);
+   if(signatures.has(signature)){duplicates++;updateProgress(i+1,total);continue}
+   const stamp=new Date(f.lastModified||Date.now()),d=[stamp.getFullYear(),String(stamp.getMonth()+1).padStart(2,'0'),String(stamp.getDate()).padStart(2,'0')].join('-');
+   try{
+    const result=await optimizePhoto(f);
+    await add(M,{name:f.name,title:'',date:d,type:f.type.startsWith('video/')?'video':'image',blob:result.blob,signature,originalSize:f.size,optimized:result.optimized});
+    signatures.add(signature);saved++;if(result.optimized)optimized++;
+   }catch(e){failed++;failedFiles.push(f)}
+   updateProgress(i+1,total);
+   st.textContent='Import läuft: '+(i+1)+'/'+total+' · '+saved+' gespeichert · '+failed+' fehlgeschlagen';
+   if(i%2===0)await new Promise(resolve=>setTimeout(resolve,0));
+  }
+ }catch(e){failedFiles.push(...batch.filter(f=>!failedFiles.includes(f)));failed=failedFiles.length;st.textContent='Import wurde unterbrochen. Nicht gespeicherte Dateien bleiben in der Warteschlange.'}
+ queuedFiles=failedFiles;renderQueue();await refresh();await updateStorageInfo();
+ st.textContent='Fertig: '+saved+' neu importiert · '+optimized+' Fotos optimiert · '+duplicates+' Duplikate übersprungen · '+failed+' fehlgeschlagen.'+(failed?' Fehlgeschlagene Dateien sind weiterhin in der Warteschlange und können erneut versucht werden.':'');
+ btn.disabled=!queuedFiles.length;document.getElementById('clearQueueButton').disabled=!queuedFiles.length;
+}function updateProgress(done,total){const pct=total?Math.round(done/total*100):0;const fill=document.getElementById('progressFill');if(fill)fill.style.width=pct+'%';const label=document.getElementById('progressText');if(label)label.textContent=`${done} / ${total} Dateien · ${pct}%`}
 async function updateStorageInfo(){
  try{const x=await navigator.storage?.estimate?.();const fmt=n=>n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576/1024).toFixed(2)+' GB';document.getElementById('storageInfo').textContent=x?`Geschätzt belegt: ${fmt(x.usage||0)} · verfügbarer Browser-Speicher: ${fmt(x.quota||0)}.`:'Dein Browser stellt keine Speicher-Schätzung bereit.'}
  catch(e){document.getElementById('storageInfo').textContent='Speicher-Schätzung auf diesem Gerät nicht verfügbar.'}
